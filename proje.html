@@ -60,6 +60,14 @@
     .lightbox-close { position: fixed; top: 18px; right: 24px; background: rgba(255, 255, 255, 0.15); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.6rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .lightbox-close:hover { background: rgba(255, 255, 255, 0.3); }
 
+    footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; margin-top: 48px; background: var(--card); }
+    .social-links { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.88rem; color: #fff; transition: opacity 0.2s, transform 0.2s; }
+    .social-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .sb-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .sb-yt { background: #dc2626; }
+    .sb-wa { background: #16a34a; }
+
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
       .sidebar { position: static; max-height: 240px; }
@@ -88,6 +96,15 @@
     <button class="lightbox-close" aria-label="Kapat" onclick="kapatLightbox()">×</button>
     <img id="lightbox-img" src="" alt="Büyütülmüş görsel">
   </div>
+
+  <footer>
+    <div class="social-links">
+      <a class="social-btn sb-ig" href="https://www.instagram.com/kodcast.atolye/" target="_blank" rel="noopener">Instagram</a>
+      <a class="social-btn sb-yt" href="https://www.youtube.com/@Kodcast" target="_blank" rel="noopener">YouTube</a>
+      <a class="social-btn sb-wa" href="https://wa.me/905063443470?text=Merhaba%2C%20Kodcast%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    © 2026 Kodcast • <a href="mailto:info@kodcast.com.tr" style="color:inherit;">info@kodcast.com.tr</a>
+  </footer>
 
   <script>
     const params = new URLSearchParams(window.location.search);
@@ -158,10 +175,10 @@
 
             <div class="btn-group">
               ${kit.satinAlLink
-                ? `<a class="btn btn-buy" href="${kit.satinAlLink}" target="_blank">Kiti Satın Al</a>`
+                ? `<a class="btn btn-buy" href="${kit.satinAlLink}" target="_blank" rel="noopener">Kiti Satın Al</a>`
                 : `<span class="btn btn-disabled">Satın Alma Linki Yakında</span>`
               }
-              ${kit.pdfLink ? `<a class="btn" href="${kit.pdfLink}" target="_blank">PDF Katalog / Kılavuz İndir</a>` : ''}
+              ${kit.pdfLink ? `<a class="btn" href="${kit.pdfLink}" target="_blank" rel="noopener">PDF Katalog / Kılavuz İndir</a>` : ''}
             </div>
           `;
           return;
@@ -219,10 +236,10 @@
 
           <div class="btn-group">
             ${satinAl
-              ? `<a class="btn btn-buy" href="${satinAl}" target="_blank">Bu Proje İçin Kiti Satın Al</a>`
+              ? `<a class="btn btn-buy" href="${satinAl}" target="_blank" rel="noopener">Bu Proje İçin Kiti Satın Al</a>`
               : `<span class="btn btn-disabled">Satın Alma Linki Yakında</span>`
             }
-            ${p.pdfLink ? `<a class="btn" href="${p.pdfLink}" target="_blank">PDF Kılavuzu İndir</a>` : ''}
+            ${p.pdfLink ? `<a class="btn" href="${p.pdfLink}" target="_blank" rel="noopener">PDF Kılavuzu İndir</a>` : ''}
           </div>
         `;
         document.getElementById('kod-alani').textContent = p.kod || '// Arduino kodu yakında eklenecek';
