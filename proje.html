@@ -5,30 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detay | Kodcast</title>
   <style>
-    :root { --primary: #0057ff; --dark: #0f172a; --muted: #475569; --bg: #f8fafc; --border: #e2e8f0; }
+    :root { --primary: #0057ff; --primary-dark: #0041c2; --dark: #0f172a; --muted: #475569; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.65; }
-    .container { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
-    .back { display: inline-block; margin-bottom: 24px; color: var(--primary); text-decoration: none; font-weight: 600; }
-    .box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
-    h1 { font-size: 2rem; margin-bottom: 12px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+    .nav { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.92rem; }
+    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .layout { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+
+    /* Hızlı Geçiş Yan Menüsü */
+    .sidebar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; }
+    .sidebar-title { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); padding: 6px 10px 10px; }
+    .side-link { display: block; padding: 8px 12px; border-radius: 8px; text-decoration: none; color: var(--dark); font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; transition: background 0.15s, color 0.15s; }
+    .side-link:hover { background: #f1f5f9; color: var(--primary); }
+    .side-link.active { background: #eff6ff; color: var(--primary); font-weight: 700; }
+    .side-divider { height: 1px; background: var(--border); margin: 10px 0; }
+
+    /* Ana İçerik Kutusu */
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 34px; }
+    .box h1 { font-size: 1.95rem; margin-bottom: 12px; line-height: 1.25; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
     .tag { font-size: 0.8rem; background: #eff6ff; color: var(--primary); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
-    h2 { font-size: 1.25rem; margin: 28px 0 12px; }
-    .sema { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
-    .code-wrap { position: relative; }
-    pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
-    .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
-    .pdf-btn { display: inline-block; background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; }
+    .section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .section:first-of-type { margin-top: 16px; padding-top: 0; border-top: none; }
+    .section h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--dark); }
+    .list { padding-left: 20px; color: #334155; }
+    .list li { margin-bottom: 8px; }
+    .sema { width: 100%; max-height: 520px; object-fit: contain; background: #f8fafc; border-radius: 10px; border: 1px solid var(--border); padding: 10px; }
+
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #0f172a; }
     .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    .code-wrap { position: relative; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: 0.88rem; }
+    .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .btn { display: inline-block; background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-buy { background: #16a34a; }
+    .btn-buy:hover { background: #15803d; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: 240px; }
+      .box { padding: 22px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a id="geri-link" href="taslak.html" class="back">← Kart Sayfasına Dön</a>
-    <div id="icerik" class="box">Yükleniyor...</div>
+  <header>
+    <div class="nav">
+      <a href="taslak.html" class="logo">KODCAST</a>
+      <div class="nav-links">
+        <a href="taslak.html">Tüm Kitler</a>
+        <a id="geri-link" href="taslak.html">Kit Sayfası</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside id="yan-menu" class="sidebar">Menü yükleniyor...</aside>
+    <main id="icerik" class="box">Yükleniyor...</main>
   </div>
 
   <script>
@@ -40,44 +83,124 @@
     fetch(`data/${kitId}.json`)
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(kit => {
+        // Sol hızlı geçiş menüsünü oluştur
+        document.getElementById('yan-menu').innerHTML = `
+          <div class="sidebar-title">${kit.baslik}</div>
+          <a class="side-link ${projeId === 'tanitim' ? 'active' : ''}" href="proje.html?kit=${kit.id}&id=tanitim">Kit Tanıtımı</a>
+          <div class="side-divider"></div>
+          <div class="sidebar-title">Projeler (${kit.projeler.length})</div>
+          ${kit.projeler.map((item, i) => `
+            <a class="side-link ${item.id === projeId ? 'active' : ''}" href="proje.html?kit=${kit.id}&id=${item.id}">
+              ${i + 1}. ${item.baslik}
+            </a>
+          `).join('')}
+        `;
+
         const alan = document.getElementById('icerik');
 
+        // 1) KİT TANITIMI ŞABLONU
         if (projeId === 'tanitim') {
           document.title = kit.baslik + ' - Kit Tanıtımı | Kodcast';
           alan.innerHTML = `
             <h1>${kit.baslik} — Kit Tanıtımı</h1>
-            <p>${kit.aciklama}</p>
-            ${kit.gorsel ? `<h2>Kart Görseli</h2><img class="sema" src="${kit.gorsel}" alt="${kit.baslik}">` : ''}
-            ${kit.pinSemasi ? `<h2>Pin Şeması</h2><img class="sema" src="${kit.pinSemasi}" alt="${kit.baslik} Pin Şeması">` : ''}
-            ${kit.youtubeId ? `<h2>Tanıtım Videosu</h2><div class="video-wrap"><iframe src="https://www.youtube.com/embed/${kit.youtubeId}" allowfullscreen></iframe></div>` : ''}
-            <div class="btn-group">
-              ${kit.pdfLink ? `<a class="pdf-btn" href="${kit.pdfLink}" target="_blank">PDF Katalog / Kılavuz İndir</a>` : ''}
-              ${kit.satinAlLink ? `<a class="pdf-btn" href="${kit.satinAlLink}" target="_blank">Kiti İncele / Satın Al</a>` : ''}
+
+            <div class="section">
+              <h2>Nedir?</h2>
+              <p>${kit.neOldugu || kit.aciklama}</p>
             </div>
+
+            ${kit.farklari && kit.farklari.length ? `
+              <div class="section">
+                <h2>Diğer Setlerden Ayrılan Yanları</h2>
+                <ul class="list">${kit.farklari.map(f => `<li>${f}</li>`).join('')}</ul>
+              </div>
+            ` : ''}
+
+            <div class="section">
+              <h2>Kartın Tanıtımı ve Bağlantılar</h2>
+              ${kit.kartTanitimi ? `<p style="margin-bottom:16px;">${kit.kartTanitimi}</p>` : ''}
+              ${kit.gorsel ? `<img class="sema" src="${kit.gorsel}" alt="${kit.baslik}">` : ''}
+            </div>
+
+            ${kit.pinSemasi ? `
+              <div class="section">
+                <h2>Pin Diyagramı</h2>
+                <img class="sema" src="${kit.pinSemasi}" alt="${kit.baslik} Pin Diyagramı">
+              </div>
+            ` : ''}
+
+            ${kit.youtubeId ? `
+              <div class="section">
+                <h2>Video Tanıtım</h2>
+                <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${kit.youtubeId}" allowfullscreen></iframe></div>
+              </div>
+            ` : ''}
+
+            ${(kit.satinAlLink || kit.pdfLink) ? `
+              <div class="btn-group">
+                ${kit.satinAlLink ? `<a class="btn btn-buy" href="${kit.satinAlLink}" target="_blank">Kiti Satın Al</a>` : ''}
+                ${kit.pdfLink ? `<a class="btn" href="${kit.pdfLink}" target="_blank">PDF Katalog / Kılavuz İndir</a>` : ''}
+              </div>
+            ` : ''}
           `;
           return;
         }
 
+        // 2) PROJE DETAY ŞABLONU
         const p = kit.projeler.find(item => item.id === projeId);
         if (!p) {
           alan.innerHTML = '<h1>Proje bulunamadı</h1>';
           return;
         }
+        const satinAl = p.satinAlLink || kit.satinAlLink;
         document.title = p.baslik + ' | Kodcast';
+
         alan.innerHTML = `
           <h1>${p.baslik}</h1>
-          <div class="tags">${p.etiketler.map(e => `<span class="tag">${e}</span>`).join('')}</div>
-          <p>${p.aciklama}</p>
-          ${p.semaGorseli ? `<h2>Devre Şeması</h2><img class="sema" src="${p.semaGorseli}" alt="${p.baslik} şeması">` : ''}
-          ${p.youtubeId ? `<h2>Kurulum Videosu</h2><div class="video-wrap"><iframe src="https://www.youtube.com/embed/${p.youtubeId}" allowfullscreen></iframe></div>` : ''}
-          ${p.kod ? `
-            <h2>Arduino Kodu</h2>
-            <div class="code-wrap">
-              <button class="copy-btn" onclick="kopyala()">Kopyala</button>
-              <pre><code id="kod-alani"></code></pre>
+          ${p.etiketler && p.etiketler.length ? `<div class="tags">${p.etiketler.map(e => `<span class="tag">${e}</span>`).join('')}</div>` : ''}
+
+          <div class="section">
+            <h2>Proje Nedir?</h2>
+            <p>${p.aciklama}</p>
+          </div>
+
+          ${p.donanimlar && p.donanimlar.length ? `
+            <div class="section">
+              <h2>Kullanılan Donanımlar</h2>
+              <ul class="list">${p.donanimlar.map(d => `<li>${d}</li>`).join('')}</ul>
             </div>
           ` : ''}
-          ${p.pdfLink ? `<div class="btn-group"><a class="pdf-btn" href="${p.pdfLink}" target="_blank">PDF Kılavuzu İndir</a></div>` : ''}
+
+          ${p.semaGorseli ? `
+            <div class="section">
+              <h2>Bağlantı Şeması</h2>
+              <img class="sema" src="${p.semaGorseli}" alt="${p.baslik} Bağlantı Şeması">
+            </div>
+          ` : ''}
+
+          ${p.youtubeId ? `
+            <div class="section">
+              <h2>Video Anlatım</h2>
+              <div class="video-wrap"><iframe src="https://www.youtube.com/embed/${p.youtubeId}" allowfullscreen></iframe></div>
+            </div>
+          ` : ''}
+
+          ${p.kod ? `
+            <div class="section">
+              <h2>Arduino Kodu</h2>
+              <div class="code-wrap">
+                <button class="copy-btn" onclick="kopyala()">Kopyala</button>
+                <pre><code id="kod-alani"></code></pre>
+              </div>
+            </div>
+          ` : ''}
+
+          ${(satinAl || p.pdfLink) ? `
+            <div class="btn-group">
+              ${satinAl ? `<a class="btn btn-buy" href="${satinAl}" target="_blank">Bu Proje İçin Kiti Satın Al</a>` : ''}
+              ${p.pdfLink ? `<a class="btn" href="${p.pdfLink}" target="_blank">PDF Kılavuzu İndir</a>` : ''}
+            </div>
+          ` : ''}
         `;
         if (p.kod) document.getElementById('kod-alani').textContent = p.kod;
       })
