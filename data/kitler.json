@@ -1,0 +1,10 @@
+[
+  {
+    "id": "nano-kart",
+    "baslik": "Kodcast Nano Eğitim Kartı",
+    "durum": "Aktif",
+    "kisaAciklama": "Arduino Nano tabanlı, karmaşık kablo yığınları olmadan 12+ proje geliştirmeye hazır kompakt eğitim kartı.",
+    "etiketler": ["Arduino Nano", "THT Tasarım", "5V Güç", "12+ Proje"],
+    "gorsel": ""
+  }
+]
