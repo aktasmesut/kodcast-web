@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kit Detayı | Kodcast</title>
+  <style>
+    :root { --primary: #0057ff; --dark: #0f172a; --muted: #475569; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px; }
+    .back { display: inline-block; margin-bottom: 24px; color: var(--primary); text-decoration: none; font-weight: 600; }
+    .kit-header { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 32px; margin-bottom: 40px; }
+    .kit-header h1 { font-size: 2rem; margin-bottom: 12px; }
+    .kit-header p { color: var(--muted); max-width: 780px; }
+    .btn { display: inline-block; margin-top: 20px; background: var(--primary); color: #fff; padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .pin-img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 24px; }
+    .section-title { font-size: 1.5rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+    .badge { display: inline-block; font-size: 0.75rem; font-weight: 600; color: var(--primary); background: #eff6ff; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; width: fit-content; }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tag { font-size: 0.75rem; background: #f1f5f9; color: #334155; padding: 3px 8px; border-radius: 6px; }
+    .card-link { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.94rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back">← Tüm Kartlara Dön</a>
+    <div id="kit-detay">Yükleniyor...</div>
+  </div>
+
+  <script>
+    const kitId = new URLSearchParams(window.location.search).get('id');
+    fetch(`data/${kitId}.json`)
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(kit => {
+        document.title = kit.baslik + ' | Kodcast';
+        document.getElementById('kit-detay').innerHTML = `
+          <div class="kit-header">
+            <h1>${kit.baslik}</h1>
+            <p>${kit.aciklama}</p>
+            ${kit.satinAlLink ? `<a class="btn" href="${kit.satinAlLink}" target="_blank">Kiti İncele / Satın Al</a>` : ''}
+            ${kit.pinSemasi ? `<div><img class="pin-img" src="${kit.pinSemasi}" alt="${kit.baslik} Pin Şeması"></div>` : ''}
+          </div>
+          <h2 class="section-title">Bu Kartla Yapılabilecek Projeler (${kit.projeler.length})</h2>
+          <div class="grid">
+            ${kit.projeler.map(p => `
+              <article class="card">
+                <div>
+                  <span class="badge">${p.seviye}</span>
+                  <h3>${p.baslik}</h3>
+                  <p>${p.kisaAciklama}</p>
+                  <div class="tags">${p.etiketler.map(e => `<span class="tag">${e}</span>`).join('')}</div>
+                </div>
+                <a class="card-link" href="proje.html?kit=${kit.id}&id=${p.id}">Projeyi İncele →</a>
+              </article>
+            `).join('')}
+          </div>
+        `;
+      })
+      .catch(() => {
+        document.getElementById('kit-detay').innerHTML = '<h1>Kart bulunamadı</h1><p>Aradığınız kart henüz eklenmemiş olabilir.</p>';
+      });
+  </script>
+</body>
+</html>
