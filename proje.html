@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proje Detayı | Kodcast</title>
+  <style>
+    :root { --primary: #0057ff; --dark: #0f172a; --muted: #475569; --bg: #f8fafc; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.65; }
+    .container { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
+    .back { display: inline-block; margin-bottom: 24px; color: var(--primary); text-decoration: none; font-weight: 600; }
+    .box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 32px; }
+    h1 { font-size: 2rem; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .tag { font-size: 0.8rem; background: #eff6ff; color: var(--primary); padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    h2 { font-size: 1.25rem; margin: 28px 0 12px; }
+    .sema { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+    .code-wrap { position: relative; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
+    .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+    .pdf-btn { display: inline-block; margin-top: 20px; background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; }
+    .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a id="geri-link" href="index.html" class="back">← Kart Sayfasına Dön</a>
+    <div id="icerik" class="box">Yükleniyor...</div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const kitId = params.get('kit');
+    const projeId = params.get('id');
+    if (kitId) document.getElementById('geri-link').href = `kit.html?id=${kitId}`;
+
+    fetch(`data/${kitId}.json`)
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+      .then(kit => {
+        const p = kit.projeler.find(item => item.id === projeId);
+        const alan = document.getElementById('icerik');
+        if (!p) {
+          alan.innerHTML = '<h1>Proje bulunamadı</h1>';
+          return;
+        }
+        document.title = p.baslik + ' | Kodcast';
+        alan.innerHTML = `
+          <h1>${p.baslik}</h1>
+          <div class="tags">${p.etiketler.map(e => `<span class="tag">${e}</span>`).join('')}</div>
+          <p>${p.aciklama}</p>
+          ${p.semaGorseli ? `<h2>Devre Şeması</h2><img class="sema" src="${p.semaGorseli}" alt="${p.baslik} şeması">` : ''}
+          ${p.youtubeId ? `<h2>Kurulum Videosu</h2><div class="video-wrap"><iframe src="https://www.youtube.com/embed/${p.youtubeId}" allowfullscreen></iframe></div>` : ''}
+          <h2>Arduino Kodu</h2>
+          <div class="code-wrap">
+            <button class="copy-btn" onclick="kopyala()">Kopyala</button>
+            <pre><code id="kod-alani"></code></pre>
+          </div>
+          ${p.pdfLink ? `<a class="pdf-btn" href="${p.pdfLink}" target="_blank">PDF Kılavuzu İndir</a>` : ''}
+        `;
+        document.getElementById('kod-alani').textContent = p.kod;
+      })
+      .catch(() => {
+        document.getElementById('icerik').innerHTML = '<h1>Proje yüklenemedi</h1>';
+      });
+
+    function kopyala() {
+      navigator.clipboard.writeText(document.getElementById('kod-alani').textContent);
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Kopyalandı!';
+      setTimeout(() => btn.textContent = 'Kopyala', 2000);
+    }
+  </script>
+</body>
+</html>
