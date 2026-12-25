@@ -17,16 +17,15 @@
     .pin-img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 24px; }
     .section-title { font-size: 1.5rem; margin-bottom: 20px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
-    .card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
-    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+    .card { text-decoration: none; color: inherit; cursor: pointer; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); border-color: var(--primary); }
     .badge { display: inline-block; font-size: 0.75rem; font-weight: 600; color: var(--primary); background: #eff6ff; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; width: fit-content; }
     .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
     .card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 16px; }
     .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .tag { font-size: 0.75rem; background: #f1f5f9; color: #334155; padding: 3px 8px; border-radius: 6px; }
-    .card-link { color: var(--primary); font-weight: 600; text-decoration: none; font-size: 0.94rem; }
-    .card-link:hover { text-decoration: underline; }
-    .card-link::after { content: ""; position: absolute; inset: 0; }
+    .card-link { color: var(--primary); font-weight: 600; font-size: 0.94rem; }
+    .card:hover .card-link { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -51,15 +50,15 @@
           <h2 class="section-title">Bu Kartla Yapılabilecek Projeler (${kit.projeler.length})</h2>
           <div class="grid">
             ${kit.projeler.map(p => `
-              <article class="card">
+              <a class="card" href="proje.html?kit=${kit.id}&id=${p.id}">
                 <div>
                   <span class="badge">${p.seviye}</span>
                   <h3>${p.baslik}</h3>
                   <p>${p.kisaAciklama}</p>
                   <div class="tags">${p.etiketler.map(e => `<span class="tag">${e}</span>`).join('')}</div>
                 </div>
-                <a class="card-link" href="proje.html?kit=${kit.id}&id=${p.id}">Projeyi İncele →</a>
-              </article>
+                <span class="card-link">Projeyi İncele →</span>
+              </a>
             `).join('')}
           </div>
         `;
