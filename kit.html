@@ -9,17 +9,14 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
     .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px; }
-    .back { display: inline-block; margin-bottom: 24px; color: var(--primary); text-decoration: none; font-weight: 600; }
-    .kit-header { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 32px; margin-bottom: 40px; }
-    .kit-header h1 { font-size: 2rem; margin-bottom: 12px; }
-    .kit-header p { color: var(--muted); max-width: 780px; }
-    .btn { display: inline-block; margin-top: 20px; background: var(--primary); color: #fff; padding: 11px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-    .pin-img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); margin-top: 24px; }
-    .section-title { font-size: 1.5rem; margin-bottom: 20px; }
+    .back { display: inline-block; margin-bottom: 20px; color: var(--primary); text-decoration: none; font-weight: 600; }
+    .page-title { font-size: 2rem; margin-bottom: 8px; }
+    .page-sub { color: var(--muted); margin-bottom: 28px; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
     .card { text-decoration: none; color: inherit; cursor: pointer; background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
     .card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1); border-color: var(--primary); }
+    .card.intro-card { border-color: #93c5fd; }
 
     .card-media { width: 100%; aspect-ratio: 16 / 10; background: #f1f5f9; padding: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .card-media img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.3s ease; }
@@ -44,32 +41,47 @@
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(kit => {
         document.title = kit.baslik + ' | Kodcast';
+        const tanitimGorsel = kit.gorsel || kit.pinSemasi;
+
+        const tanitimKarti = `
+          <a class="card intro-card" href="proje.html?kit=${kit.id}&id=tanitim">
+            <div class="card-media">
+              ${tanitimGorsel
+                ? `<img src="${tanitimGorsel}" alt="${kit.baslik} Kit Tanıtımı">`
+                : `<span class="card-placeholder">Kit Görseli Eklenecek</span>`
+              }
+            </div>
+            <div class="card-footer">
+              <h3>Kit Tanıtımı</h3>
+              <span class="card-arrow">→</span>
+            </div>
+          </a>
+        `;
+
+        const projeKartlari = kit.projeler.map(p => {
+          const kapak = p.gorsel || p.semaGorseli;
+          return `
+            <a class="card" href="proje.html?kit=${kit.id}&id=${p.id}">
+              <div class="card-media">
+                ${kapak
+                  ? `<img src="${kapak}" alt="${p.baslik}">`
+                  : `<span class="card-placeholder">Proje Görseli Eklenecek</span>`
+                }
+              </div>
+              <div class="card-footer">
+                <h3>${p.baslik}</h3>
+                <span class="card-arrow">→</span>
+              </div>
+            </a>
+          `;
+        }).join('');
+
         document.getElementById('kit-detay').innerHTML = `
-          <div class="kit-header">
-            <h1>${kit.baslik}</h1>
-            <p>${kit.aciklama}</p>
-            ${kit.satinAlLink ? `<a class="btn" href="${kit.satinAlLink}" target="_blank">Kiti İncele / Satın Al</a>` : ''}
-            ${kit.pinSemasi ? `<div><img class="pin-img" src="${kit.pinSemasi}" alt="${kit.baslik} Pin Şeması"></div>` : ''}
-          </div>
-          <h2 class="section-title">Bu Kartla Yapılabilecek Projeler (${kit.projeler.length})</h2>
+          <h1 class="page-title">${kit.baslik}</h1>
+          <p class="page-sub">Kit tanıtımına ve bu kartla yapabileceğiniz ${kit.projeler.length} projeye aşağıdan ulaşabilirsiniz.</p>
           <div class="grid">
-            ${kit.projeler.map(p => {
-              const kapak = p.gorsel || p.semaGorseli;
-              return `
-                <a class="card" href="proje.html?kit=${kit.id}&id=${p.id}">
-                  <div class="card-media">
-                    ${kapak
-                      ? `<img src="${kapak}" alt="${p.baslik}">`
-                      : `<span class="card-placeholder">Proje Görseli Eklenecek</span>`
-                    }
-                  </div>
-                  <div class="card-footer">
-                    <h3>${p.baslik}</h3>
-                    <span class="card-arrow">→</span>
-                  </div>
-                </a>
-              `;
-            }).join('')}
+            ${tanitimKarti}
+            ${projeKartlari}
           </div>
         `;
       })
