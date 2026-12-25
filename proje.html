@@ -34,7 +34,9 @@
     .section h2 { font-size: 1.25rem; margin-bottom: 12px; color: var(--dark); }
     .list { padding-left: 20px; color: #334155; }
     .list li { margin-bottom: 8px; }
-    .sema { width: 100%; max-height: 520px; object-fit: contain; background: #f8fafc; border-radius: 10px; border: 1px solid var(--border); padding: 10px; }
+    .sema { width: 100%; max-height: 520px; object-fit: contain; background: #f8fafc; border-radius: 10px; border: 1px solid var(--border); padding: 10px; cursor: zoom-in; transition: transform 0.2s, box-shadow 0.2s; }
+    .sema:hover { box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .zoom-hint { font-size: 0.8rem; color: var(--muted); margin-top: 6px; text-align: right; }
     .empty-box { background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 24px; text-align: center; color: #64748b; font-size: 0.92rem; }
 
     .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; background: #0f172a; }
@@ -50,6 +52,13 @@
     .btn-buy { background: #16a34a; }
     .btn-buy:hover { background: #15803d; }
     .btn-disabled { background: #e2e8f0; color: #64748b; cursor: default; pointer-events: none; }
+
+    /* Görsel Büyütme (Lightbox) */
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9); z-index: 100; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; object-fit: contain; border-radius: 10px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+    .lightbox-close { position: fixed; top: 18px; right: 24px; background: rgba(255, 255, 255, 0.15); color: #fff; border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.6rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .lightbox-close:hover { background: rgba(255, 255, 255, 0.3); }
 
     @media (max-width: 860px) {
       .layout { grid-template-columns: 1fr; }
@@ -72,6 +81,12 @@
   <div class="layout">
     <aside id="yan-menu" class="sidebar">Menü yükleniyor...</aside>
     <main id="icerik" class="box">Yükleniyor...</main>
+  </div>
+
+  <!-- Tam Ekran Görsel Kutusu -->
+  <div id="lightbox" class="lightbox" onclick="kapatLightbox()">
+    <button class="lightbox-close" aria-label="Kapat" onclick="kapatLightbox()">×</button>
+    <img id="lightbox-img" src="" alt="Büyütülmüş görsel">
   </div>
 
   <script>
@@ -120,7 +135,7 @@
               <h2>Kartın Tanıtımı ve Bağlantılar</h2>
               ${kit.kartTanitimi ? `<p style="margin-bottom:16px;">${kit.kartTanitimi}</p>` : ''}
               ${kit.gorsel
-                ? `<img class="sema" src="${kit.gorsel}" alt="${kit.baslik}">`
+                ? `<img class="sema" src="${kit.gorsel}" alt="${kit.baslik}" onclick="acLightbox(this.src, this.alt)"><div class="zoom-hint">Büyütmek için görsele tıklayın</div>`
                 : `<div class="empty-box">Kart görseli yakında eklenecek.</div>`
               }
             </div>
@@ -128,7 +143,7 @@
             <div class="section">
               <h2>Pin Diyagramı</h2>
               ${kit.pinSemasi
-                ? `<img class="sema" src="${kit.pinSemasi}" alt="${kit.baslik} Pin Diyagramı">`
+                ? `<img class="sema" src="${kit.pinSemasi}" alt="${kit.baslik} Pin Diyagramı" onclick="acLightbox(this.src, this.alt)"><div class="zoom-hint">Büyütmek için görsele tıklayın</div>`
                 : `<div class="empty-box">Pin diyagramı görseli yakında eklenecek.</div>`
               }
             </div>
@@ -181,7 +196,7 @@
           <div class="section">
             <h2>Bağlantı Şeması</h2>
             ${p.semaGorseli
-              ? `<img class="sema" src="${p.semaGorseli}" alt="${p.baslik} Bağlantı Şeması">`
+              ? `<img class="sema" src="${p.semaGorseli}" alt="${p.baslik} Bağlantı Şeması" onclick="acLightbox(this.src, this.alt)"><div class="zoom-hint">Büyütmek için görsele tıklayın</div>`
               : `<div class="empty-box">Bağlantı şeması görseli yakında eklenecek.</div>`
             }
           </div>
@@ -215,6 +230,22 @@
       .catch(() => {
         document.getElementById('icerik').innerHTML = '<h1>İçerik yüklenemedi</h1>';
       });
+
+    function acLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt || '';
+      lb.classList.add('open');
+    }
+
+    function kapatLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') kapatLightbox();
+    });
 
     function kopyala() {
       navigator.clipboard.writeText(document.getElementById('kod-alani').textContent);
