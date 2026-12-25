@@ -21,7 +21,6 @@
     .page-title { font-size: 2rem; margin-bottom: 6px; }
     .page-sub { color: var(--muted); margin-bottom: 28px; }
 
-    /* Tam Genişlik Kit Tanıtımı Kartı */
     .intro-banner {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -57,6 +56,14 @@
     .card-arrow { color: var(--primary); font-size: 1.2rem; font-weight: 700; transition: transform 0.2s; }
     .card:hover .card-arrow { transform: translateX(4px); }
 
+    footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; margin-top: 48px; background: var(--card); }
+    .social-links { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+    .social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.88rem; color: #fff; transition: opacity 0.2s, transform 0.2s; }
+    .social-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .sb-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .sb-yt { background: #dc2626; }
+    .sb-wa { background: #16a34a; }
+
     @media (max-width: 780px) {
       .intro-banner { grid-template-columns: 1fr; }
       .intro-body { padding: 24px; }
@@ -78,6 +85,15 @@
   <div class="container">
     <div id="kit-detay">Yükleniyor...</div>
   </div>
+
+  <footer>
+    <div class="social-links">
+      <a class="social-btn sb-ig" href="https://www.instagram.com/kodcast.atolye/" target="_blank" rel="noopener">Instagram</a>
+      <a class="social-btn sb-yt" href="https://www.youtube.com/@Kodcast" target="_blank" rel="noopener">YouTube</a>
+      <a class="social-btn sb-wa" href="https://wa.me/905063443470?text=Merhaba%2C%20Kodcast%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    © 2026 Kodcast • <a href="mailto:info@kodcast.com.tr" style="color:inherit;">info@kodcast.com.tr</a>
+  </footer>
 
   <script>
     const kitId = new URLSearchParams(window.location.search).get('id');
