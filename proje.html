@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proje Detayı | Kodcast</title>
+  <title>Detay | Kodcast</title>
   <style>
     :root { --primary: #0057ff; --dark: #0f172a; --muted: #475569; --bg: #f8fafc; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -19,14 +19,15 @@
     .code-wrap { position: relative; }
     pre { background: #0f172a; color: #e2e8f0; padding: 20px; border-radius: 10px; overflow-x: auto; font-size: 0.9rem; }
     .copy-btn { position: absolute; top: 10px; right: 10px; background: var(--primary); color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
-    .pdf-btn { display: inline-block; margin-top: 20px; background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .pdf-btn { display: inline-block; background: var(--primary); color: #fff; padding: 12px 22px; border-radius: 8px; text-decoration: none; font-weight: 600; }
     .video-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 10px; }
     .video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
   </style>
 </head>
 <body>
   <div class="container">
-    <a id="geri-link" href="index.html" class="back">← Kart Sayfasına Dön</a>
+    <a id="geri-link" href="taslak.html" class="back">← Kart Sayfasına Dön</a>
     <div id="icerik" class="box">Yükleniyor...</div>
   </div>
 
@@ -39,8 +40,25 @@
     fetch(`data/${kitId}.json`)
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(kit => {
-        const p = kit.projeler.find(item => item.id === projeId);
         const alan = document.getElementById('icerik');
+
+        if (projeId === 'tanitim') {
+          document.title = kit.baslik + ' - Kit Tanıtımı | Kodcast';
+          alan.innerHTML = `
+            <h1>${kit.baslik} — Kit Tanıtımı</h1>
+            <p>${kit.aciklama}</p>
+            ${kit.gorsel ? `<h2>Kart Görseli</h2><img class="sema" src="${kit.gorsel}" alt="${kit.baslik}">` : ''}
+            ${kit.pinSemasi ? `<h2>Pin Şeması</h2><img class="sema" src="${kit.pinSemasi}" alt="${kit.baslik} Pin Şeması">` : ''}
+            ${kit.youtubeId ? `<h2>Tanıtım Videosu</h2><div class="video-wrap"><iframe src="https://www.youtube.com/embed/${kit.youtubeId}" allowfullscreen></iframe></div>` : ''}
+            <div class="btn-group">
+              ${kit.pdfLink ? `<a class="pdf-btn" href="${kit.pdfLink}" target="_blank">PDF Katalog / Kılavuz İndir</a>` : ''}
+              ${kit.satinAlLink ? `<a class="pdf-btn" href="${kit.satinAlLink}" target="_blank">Kiti İncele / Satın Al</a>` : ''}
+            </div>
+          `;
+          return;
+        }
+
+        const p = kit.projeler.find(item => item.id === projeId);
         if (!p) {
           alan.innerHTML = '<h1>Proje bulunamadı</h1>';
           return;
@@ -52,17 +70,19 @@
           <p>${p.aciklama}</p>
           ${p.semaGorseli ? `<h2>Devre Şeması</h2><img class="sema" src="${p.semaGorseli}" alt="${p.baslik} şeması">` : ''}
           ${p.youtubeId ? `<h2>Kurulum Videosu</h2><div class="video-wrap"><iframe src="https://www.youtube.com/embed/${p.youtubeId}" allowfullscreen></iframe></div>` : ''}
-          <h2>Arduino Kodu</h2>
-          <div class="code-wrap">
-            <button class="copy-btn" onclick="kopyala()">Kopyala</button>
-            <pre><code id="kod-alani"></code></pre>
-          </div>
-          ${p.pdfLink ? `<a class="pdf-btn" href="${p.pdfLink}" target="_blank">PDF Kılavuzu İndir</a>` : ''}
+          ${p.kod ? `
+            <h2>Arduino Kodu</h2>
+            <div class="code-wrap">
+              <button class="copy-btn" onclick="kopyala()">Kopyala</button>
+              <pre><code id="kod-alani"></code></pre>
+            </div>
+          ` : ''}
+          ${p.pdfLink ? `<div class="btn-group"><a class="pdf-btn" href="${p.pdfLink}" target="_blank">PDF Kılavuzu İndir</a></div>` : ''}
         `;
-        document.getElementById('kod-alani').textContent = p.kod;
+        if (p.kod) document.getElementById('kod-alani').textContent = p.kod;
       })
       .catch(() => {
-        document.getElementById('icerik').innerHTML = '<h1>Proje yüklenemedi</h1>';
+        document.getElementById('icerik').innerHTML = '<h1>İçerik yüklenemedi</h1>';
       });
 
     function kopyala() {
