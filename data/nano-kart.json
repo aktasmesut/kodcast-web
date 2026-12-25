@@ -11,7 +11,7 @@
   ],
   "kartTanitimi": "Kart üzerinde 5V DC güç girişi, fan ve su pompası için 2 adet klemensli MOSFET çıkışı, 2 adet servo portu, I2C OLED ekran portu, mesafe, gaz, alev, nem, toprak nem, IR ve tuş takımı bağlantı soketleri açık Türkçe etiketlerle yer alır.",
   "gorsel": "assets/nano-kart/kapak.webp",
-  "pinSemasi": "",
+  "pinSemasi": "assets/nano-kart/pin-diyagrami.webp",
   "pdfLink": "",
   "youtubeId": "",
   "satinAlLink": "",
