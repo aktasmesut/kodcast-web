@@ -1,7 +1,15 @@
 {
   "id": "nano-kart",
   "baslik": "Kodcast Nano Eğitim Kartı",
-  "aciklama": "Ortaokul ve başlangıç seviyesi robotik/kodlama çalışmaları için tasarlanmış, dahili MOSFET sürücülü, 5V güç mimarisine sahip kompakt Arduino Nano eğitim platformu.",
+  "aciklama": "Ortaokul ve başlangıç seviyesi robotik/kodlama çalışmaları için tasarlanmış, karmaşık kablo yığınlarını ortadan kaldıran 5V güç mimarili Arduino Nano eğitim platformu.",
+  "neOldugu": "Kodcast Nano Eğitim Kartı; Arduino Nano üzerine kurulu, 90x70 mm kompakt boyutlarda, tek bir kartla 15 farklı robotik ve STEM projesini breadboard karmaşası olmadan yapmanızı sağlayan eğitim amaçlı bir donanım platformudur.",
+  "farklari": [
+    "Breadboard ve onlarca jumper kablo karmaşasını ortadan kaldırır; sensörler doğrudan etiketli soketlere takılır.",
+    "Ayrı 5V güç mimarisi ve dahili MOSFET sürücüleri sayesinde servo motor, fan ve su pompası çalışırken Arduino reset atmaz.",
+    "Tamamı THT (delikten geçmeli) bileşenlerle tasarlandığı için sağlam, kolay onarılabilir ve eğitim ortamına uygundur.",
+    "Tek bir kartla akıllı seradan otoparka, radardan refleks oyunlarına kadar 15 farklı proje geliştirilebilir."
+  ],
+  "kartTanitimi": "Kart üzerinde 5V DC güç girişi, fan ve su pompası için 2 adet klemensli MOSFET çıkışı, 2 adet servo portu, I2C OLED ekran portu, mesafe, gaz, alev, nem, toprak nem, IR ve tuş takımı bağlantı soketleri açık Türkçe etiketlerle yer alır.",
   "gorsel": "assets/nano-kart/kapak.webp",
   "pinSemasi": "",
   "pdfLink": "",
@@ -15,10 +23,12 @@
       "kisaAciklama": "Mesafe sensörü ve servo motor ile otomatik bariyer kontrolü ve boş yer sayacı.",
       "aciklama": "HC-SR04 ultrasonik mesafe sensörü ile yaklaşan araç algılanır, servo motor bariyeri açar ve araç geçtikten sonra otomatik olarak kapatır.",
       "etiketler": ["Servo Motor", "HC-SR04", "OLED Ekran"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HC-SR04 Mesafe Sensörü", "SG90 Servo Motor", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Akıllı Otopark Arduino kodu buraya gelecek"
     },
     {
@@ -28,10 +38,12 @@
       "kisaAciklama": "İki sensör arasındaki geçiş süresini hesaplayarak anlık hız ölçümü yapar.",
       "aciklama": "Belirli bir mesafeyle yerleştirilen iki IR sensör arasından geçen cismin süresini milisaniye hassasiyetinde ölçüp ekrana hız değerini yazdırır.",
       "etiketler": ["IR Sensör", "Zamanlama", "OLED Ekran"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "2x IR Kızılötesi Sensör", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Hız Ölçer Arduino kodu buraya gelecek"
     },
     {
@@ -41,10 +53,12 @@
       "kisaAciklama": "Sıcaklık, nem ve toprak nemini takip ederek sulama ve havalandırmayı yönetir.",
       "aciklama": "DHT11 ve toprak nem sensöründen alınan verilerle ortam koşullarını izler; eşik değerlerin dışına çıkıldığında MOSFET çıkışlarıyla fan ve su pompasını tetikler.",
       "etiketler": ["DHT11", "Toprak Nem", "Fan & Pompa"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "DHT11 Sıcaklık/Nem Sensörü", "Toprak Nem Sensörü", "5V Mini Su Pompası", "5V 40x40 mm Fan", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Akıllı Sera Arduino kodu buraya gelecek"
     },
     {
@@ -54,10 +68,12 @@
       "kisaAciklama": "Çalışma ve mola döngülerini ekran ve buzzer ile takip eden masaüstü zamanlayıcı.",
       "aciklama": "25 dakikalık odaklanma ve 5 dakikalık mola periyotlarını ekranda geri sayar, süre dolduğunda sesli ve ışıklı uyarı verir.",
       "etiketler": ["Buzzer", "OLED Ekran", "Zamanlayıcı"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "0.96 inç I2C OLED Ekran", "Pasif Buzzer"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Pomodoro Zamanlayıcı Arduino kodu buraya gelecek"
     },
     {
@@ -67,10 +83,12 @@
       "kisaAciklama": "Yaklaşıldığında kapağı temassız olarak otomatik açılıp kapanan çöp kovası.",
       "aciklama": "Ultrasonik mesafe sensörü elinizi algıladığında servo motor kapağı açar, belirli bir süre sonra otomatik olarak kapatır.",
       "etiketler": ["HC-SR04", "Servo Motor"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HC-SR04 Mesafe Sensörü", "SG90 Servo Motor"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Akıllı Çöp Kovası Arduino kodu buraya gelecek"
     },
     {
@@ -80,10 +98,12 @@
       "kisaAciklama": "Servo motor üzerinde dönen mesafe sensörü ile ortam taraması yapar.",
       "aciklama": "180 derecelik açıyla tarama yaparak çevredeki engellerin yönünü ve mesafesini tespit eder.",
       "etiketler": ["HC-SR04", "Servo Motor", "Tarama"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HC-SR04 Mesafe Sensörü", "SG90 Servo Motor"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Mini Radar Arduino kodu buraya gelecek"
     },
     {
@@ -93,10 +113,12 @@
       "kisaAciklama": "Parmaktan kalp atış hızını (BPM) ölçerek ekranda gösterir.",
       "aciklama": "Optik nabız sensörü ile kan akışındaki değişimleri okuyarak anlık kalp atış hızını hesaplar ve OLED ekrana yazdırır.",
       "etiketler": ["Nabız Sensörü", "OLED Ekran"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HW-827 Optik Nabız Sensörü", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Nabız Ölçer Arduino kodu buraya gelecek"
     },
     {
@@ -106,10 +128,12 @@
       "kisaAciklama": "Ultrasonik sensör ile temassız mesafe ölçümü yapan dijital cetvel.",
       "aciklama": "Karşıdaki yüzeye olan mesafeyi santimetre cinsinden anlık olarak ölçer ve OLED ekranda gösterir.",
       "etiketler": ["HC-SR04", "OLED Ekran"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HC-SR04 Mesafe Sensörü", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Dijital Metre Arduino kodu buraya gelecek"
     },
     {
@@ -119,10 +143,12 @@
       "kisaAciklama": "Titreşim algılandığında sesli ve ışıklı erken uyarı verir.",
       "aciklama": "Titreşim sensörü belirli bir eşiğin üzerinde sarsıntı algıladığında buzzer ve uyarı LED'ini devreye sokar.",
       "etiketler": ["Titreşim Sensörü", "Buzzer", "Uyarı"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "Titreşim Sensörü", "Pasif Buzzer"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Deprem Alarmı Arduino kodu buraya gelecek"
     },
     {
@@ -132,10 +158,12 @@
       "kisaAciklama": "Alev algılandığında alarm çalar ve söndürme sistemini devreye alır.",
       "aciklama": "Alev sensörü ateş tespit ettiğinde sesli uyarı verir ve MOSFET çıkışı üzerinden fan veya mini su pompasını çalıştırır.",
       "etiketler": ["Alev Sensörü", "Fan & Pompa", "Buzzer"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "Alev Sensörü", "5V Fan veya Su Pompası", "Pasif Buzzer"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Yangın Alarmı ve Söndürme Arduino kodu buraya gelecek"
     },
     {
@@ -145,10 +173,12 @@
       "kisaAciklama": "Doğru şifre girildiğinde servo motor ile kilidi açan güvenlik sistemi.",
       "aciklama": "4x4 tuş takımından girilen şifreyi kontrol eder; doğruysa servo motoru hareket ettirir, yanlışsa sesli uyarı verir.",
       "etiketler": ["Tuş Takımı", "Servo Motor", "OLED Ekran"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "4x4 Membran Tuş Takımı", "SG90 Servo Motor", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Şifreli Kilit Arduino kodu buraya gelecek"
     },
     {
@@ -158,10 +188,12 @@
       "kisaAciklama": "Zararlı gaz veya duman algılandığında alarm verir ve fanı çalıştırır.",
       "aciklama": "MQ-2 gaz sensörü ortamda tehlikeli seviyede gaz tespit ettiğinde buzzer ile uyarı verir, OLED ekranda bildirir ve 40x40 mm fanı devreye alır.",
       "etiketler": ["MQ-2 Gaz", "Fan", "OLED Ekran"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "MQ-2 Gaz Sensörü", "5V 40x40 mm Fan", "Pasif Buzzer", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Gaz Alarmı ve Otomatik Havalandırma Arduino kodu buraya gelecek"
     },
     {
@@ -171,10 +203,12 @@
       "kisaAciklama": "El mesafesiyle kontrol edilen OLED ekranlı mini oyun.",
       "aciklama": "HC-SR04 sensörüne elinizi yaklaştırıp uzaklaştırarak OLED ekrandaki karakteri engellerin arasından geçirirsiniz.",
       "etiketler": ["HC-SR04", "OLED Ekran", "Oyun"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HC-SR04 Mesafe Sensörü", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// El Kontrollü Flappy Bird Arduino kodu buraya gelecek"
     },
     {
@@ -184,10 +218,12 @@
       "kisaAciklama": "Elinizi hedef mesafede sabit tutmaya dayalı refleks ve denge oyunu.",
       "aciklama": "Sensör karşısında belirlenen mesafe aralığında elinizi ne kadar sabit tutabildiğinizi ölçer ve skor hesaplar.",
       "etiketler": ["HC-SR04", "OLED Ekran", "Oyun"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HC-SR04 Mesafe Sensörü", "0.96 inç I2C OLED Ekran"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Sabit Tutma Oyunu Arduino kodu buraya gelecek"
     },
     {
@@ -197,10 +233,12 @@
       "kisaAciklama": "El hareketleriyle temassız müzik notaları üreten elektronik enstrüman.",
       "aciklama": "Mesafe sensöründen okunan değere göre buzzer frekansını anlık değiştirerek elinizi havada hareket ettirerek ses çıkarmanızı sağlar.",
       "etiketler": ["HC-SR04", "Buzzer", "Ses"],
+      "donanimlar": ["Kodcast Nano Eğitim Kartı", "Arduino Nano", "HC-SR04 Mesafe Sensörü", "Pasif Buzzer"],
       "gorsel": "",
       "semaGorseli": "",
       "pdfLink": "",
       "youtubeId": "",
+      "satinAlLink": "",
       "kod": "// Hava Theremini Arduino kodu buraya gelecek"
     }
   ]
