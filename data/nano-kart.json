@@ -1,0 +1,57 @@
+{
+  "id": "nano-kart",
+  "baslik": "Kodcast Nano Eğitim Kartı",
+  "aciklama": "Ortaokul ve başlangıç seviyesi robotik/kodlama çalışmaları için tasarlanmış, ayrı güç hatlarına sahip, lehimlenebilir ve güvenli Arduino Nano eğitim platformu.",
+  "pinSemasi": "",
+  "satinAlLink": "",
+  "projeler": [
+    {
+      "id": "akilli-otopark",
+      "baslik": "Akıllı Otopark Sistemi",
+      "seviye": "Başlangıç",
+      "kisaAciklama": "Mesafe sensörü ve servo motor ile otomatik bariyer kontrolü ve boş yer sayacı.",
+      "aciklama": "HC-SR04 ultrasonik mesafe sensörü ile yaklaşan araç algılanır, servo motor bariyeri açar ve araç geçtikten sonra otomatik olarak kapatır.",
+      "etiketler": ["Servo Motor", "HC-SR04", "OLED Ekran"],
+      "semaGorseli": "",
+      "pdfLink": "",
+      "youtubeId": "",
+      "kod": "#include <Servo.h>\nServo bariyer;\n\nvoid setup() {\n  bariyer.attach(9);\n  bariyer.write(0);\n}\n\nvoid loop() {\n  // Sensör kontrol ve bariyer açma kodu\n}"
+    },
+    {
+      "id": "hiz-olcer",
+      "baslik": "Hız Ölçer",
+      "seviye": "Orta",
+      "kisaAciklama": "İki sensör arasındaki geçiş süresini hesaplayarak anlık hız ölçümü yapar.",
+      "aciklama": "Belirli bir mesafeyle yerleştirilen iki sensör arasından geçen cismin süresini milisaniye hassasiyetinde ölçüp ekrana hız değerini yazdırır.",
+      "etiketler": ["IR Sensör", "Zamanlama", "Ekran"],
+      "semaGorseli": "",
+      "pdfLink": "",
+      "youtubeId": "",
+      "kod": "void setup() {\n  Serial.begin(9600);\n}\n\nvoid loop() {\n  // İki sensör arası süre ve hız hesabı\n}"
+    },
+    {
+      "id": "akilli-sera",
+      "baslik": "Akıllı Sera",
+      "seviye": "Orta",
+      "kisaAciklama": "Sıcaklık, nem ve toprak nemini takip ederek sulama ve havalandırmayı yönetir.",
+      "aciklama": "DHT11 ve toprak nem sensöründen alınan verilerle ortam koşullarını izler; eşik değerlerin dışına çıkıldığında MOSFET çıkışlarını tetikler.",
+      "etiketler": ["DHT11", "Toprak Nem", "MOSFET"],
+      "semaGorseli": "",
+      "pdfLink": "",
+      "youtubeId": "",
+      "kod": "// Akıllı Sera başlangıç kodu\nvoid setup() {\n  // Pin tanımlamaları\n}\n\nvoid loop() {\n  // Sensör okuma ve kontrol\n}"
+    },
+    {
+      "id": "pomodoro-zamanlayici",
+      "baslik": "Pomodoro Zamanlayıcı",
+      "seviye": "Başlangıç",
+      "kisaAciklama": "Çalışma ve mola döngülerini ekran ve buzzer ile takip eden masaüstü zamanlayıcı.",
+      "aciklama": "25 dakikalık odaklanma ve 5 dakikalık mola periyotlarını ekranda geri sayar, süre dolduğunda sesli uyarı verir.",
+      "etiketler": ["Buzzer", "Buton", "Ekran"],
+      "semaGorseli": "",
+      "pdfLink": "",
+      "youtubeId": "",
+      "kod": "// Pomodoro zamanlayıcı başlangıç kodu\nvoid setup() {\n  // Ekran ve buton ayarları\n}\n\nvoid loop() {\n  // Geri sayım döngüsü\n}"
+    }
+  ]
+}
