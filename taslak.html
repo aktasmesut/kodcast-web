@@ -7,6 +7,7 @@
   <style>
     :root { --primary: #0057ff; --primary-dark: #0041c2; --dark: #0f172a; --muted: #475569; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
     header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
     .nav { max-width: 1100px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
@@ -38,6 +39,21 @@
     .card-arrow { color: var(--primary); font-size: 1.2rem; font-weight: 700; transition: transform 0.2s; }
     .card:hover .card-arrow { transform: translateX(4px); }
 
+    /* İletişim Bölümü */
+    .contact-section { padding-top: 12px; }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+    .contact-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+    .contact-badge { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .contact-card h3 { font-size: 1.15rem; font-weight: 700; }
+    .contact-card p { font-size: 0.9rem; color: var(--muted); }
+    .cc-mail { border-top: 4px solid var(--primary); }
+    .cc-mail .contact-badge { color: var(--primary); }
+    .cc-wa { border-top: 4px solid #16a34a; }
+    .cc-wa .contact-badge { color: #16a34a; }
+    .cc-ig { border-top: 4px solid #dc2743; }
+    .cc-ig .contact-badge { color: #dc2743; }
+
     footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; margin-top: 48px; background: var(--card); }
     .social-links { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.88rem; color: #fff; transition: opacity 0.2s, transform 0.2s; }
@@ -53,7 +69,7 @@
       <a href="taslak.html" class="logo">KODCAST</a>
       <div class="nav-links">
         <a href="#kitler">Kartlar & Kitler</a>
-        <a href="mailto:info@kodcast.com.tr">İletişim</a>
+        <a href="#iletisim">İletişim</a>
       </div>
     </div>
   </header>
@@ -69,6 +85,28 @@
     <p class="section-sub">Projelerine, devre şemalarına ve kodlarına ulaşmak istediğiniz kartı seçin.</p>
     <div id="kit-listesi" class="grid">Kitler yükleniyor...</div>
   </main>
+
+  <section class="container contact-section" id="iletisim">
+    <h2 class="section-title">İletişim</h2>
+    <p class="section-sub">Eğitim kitleri, okul talepleri veya teknik sorularınız için size en uygun kanaldan ulaşabilirsiniz.</p>
+    <div class="contact-grid">
+      <a class="contact-card cc-mail" href="mailto:info@kodcast.com.tr">
+        <span class="contact-badge">E-posta</span>
+        <h3>info@kodcast.com.tr</h3>
+        <p>Kurumsal talepler, teklifler ve detaylı teknik sorularınız için yazabilirsiniz.</p>
+      </a>
+      <a class="contact-card cc-wa" href="https://wa.me/905063443470?text=Merhaba%2C%20Kodcast%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+        <span class="contact-badge">WhatsApp</span>
+        <h3>+90 506 344 34 70</h3>
+        <p>Hızlı bilgi almak ve doğrudan mesaj göndermek için tıklayın.</p>
+      </a>
+      <a class="contact-card cc-ig" href="https://www.instagram.com/kodcast.atolye/" target="_blank" rel="noopener">
+        <span class="contact-badge">Instagram</span>
+        <h3>@kodcast.atolye</h3>
+        <p>Güncel projeleri takip edebilir ve DM üzerinden bize ulaşabilirsiniz.</p>
+      </a>
+    </div>
+  </section>
 
   <footer>
     <div class="social-links">
