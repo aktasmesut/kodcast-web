@@ -14,8 +14,25 @@
     .nav { max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
     .nav-links { display: flex; gap: 18px; align-items: center; font-size: 0.92rem; }
-    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; }
-    .nav-links a:hover { color: var(--primary); }
+    .nav-links > a { text-decoration: none; color: var(--dark); font-weight: 600; }
+    .nav-links > a:hover { color: var(--primary); }
+
+    /* İletişim Açılır Menü */
+    .contact-dropdown { position: relative; }
+    .nav-drop-btn { background: none; border: none; font: inherit; color: var(--dark); font-weight: 600; font-size: 0.92rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; }
+    .nav-drop-btn:hover, .contact-dropdown.open .nav-drop-btn { color: var(--primary); }
+    .drop-caret { font-size: 0.75rem; transition: transform 0.2s; }
+    .contact-dropdown.open .drop-caret { transform: rotate(180deg); }
+    .drop-menu { display: none; position: absolute; right: 0; top: calc(100% + 10px); min-width: 230px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14); padding: 6px; z-index: 30; }
+    .contact-dropdown.open .drop-menu { display: block; }
+    .drop-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--dark); transition: background 0.15s; }
+    .drop-item:hover { background: #f1f5f9; }
+    .drop-item strong { display: block; font-size: 0.9rem; line-height: 1.25; }
+    .drop-item small { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+    .drop-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dot-mail { background: var(--primary); }
+    .dot-wa { background: #16a34a; }
+    .dot-ig { background: #dc2743; }
 
     .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px 64px; }
     .page-title { font-size: 2rem; margin-bottom: 6px; }
@@ -78,6 +95,25 @@
         <a href="taslak.html">Tüm Kitler</a>
         <a id="nav-tanitim" href="#tanitim">Kit Tanıtımı</a>
         <a href="#projeler">Projeler</a>
+        <div class="contact-dropdown" id="contactDropdown">
+          <button type="button" class="nav-drop-btn" id="contactBtn" aria-expanded="false" aria-haspopup="true">
+            İletişim <span class="drop-caret">▾</span>
+          </button>
+          <div class="drop-menu" id="contactMenu">
+            <a class="drop-item" href="mailto:info@kodcast.com.tr">
+              <span class="drop-dot dot-mail"></span>
+              <span><strong>E-posta</strong><small>info@kodcast.com.tr</small></span>
+            </a>
+            <a class="drop-item" href="https://wa.me/905063443470?text=Merhaba%2C%20Kodcast%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+              <span class="drop-dot dot-wa"></span>
+              <span><strong>WhatsApp</strong><small>+90 506 344 34 70</small></span>
+            </a>
+            <a class="drop-item" href="https://www.instagram.com/kodcast.atolye/" target="_blank" rel="noopener">
+              <span class="drop-dot dot-ig"></span>
+              <span><strong>Instagram</strong><small>@kodcast.atolye</small></span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -96,6 +132,29 @@
   </footer>
 
   <script>
+    const contactDropdown = document.getElementById('contactDropdown');
+    const contactBtn = document.getElementById('contactBtn');
+
+    contactBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = contactDropdown.classList.toggle('open');
+      contactBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!contactDropdown.contains(e.target)) {
+        contactDropdown.classList.remove('open');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        contactDropdown.classList.remove('open');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     const kitId = new URLSearchParams(window.location.search).get('id');
     fetch(`data/${kitId}.json`)
       .then(r => { if (!r.ok) throw new Error(); return r.json(); })
