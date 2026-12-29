@@ -9,11 +9,29 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--dark); line-height: 1.6; }
-    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
     .nav { max-width: 1100px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -0.5px; }
-    .nav-links a { text-decoration: none; color: var(--dark); font-weight: 500; margin-left: 20px; font-size: 0.95rem; }
-    .nav-links a:hover { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links > a { text-decoration: none; color: var(--dark); font-weight: 500; font-size: 0.95rem; }
+    .nav-links > a:hover { color: var(--primary); }
+
+    /* İletişim Açılır Menü */
+    .contact-dropdown { position: relative; }
+    .nav-drop-btn { background: none; border: none; font: inherit; color: var(--dark); font-weight: 500; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 4px 0; }
+    .nav-drop-btn:hover, .contact-dropdown.open .nav-drop-btn { color: var(--primary); }
+    .drop-caret { font-size: 0.75rem; transition: transform 0.2s; }
+    .contact-dropdown.open .drop-caret { transform: rotate(180deg); }
+    .drop-menu { display: none; position: absolute; right: 0; top: calc(100% + 10px); min-width: 230px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14); padding: 6px; z-index: 30; }
+    .contact-dropdown.open .drop-menu { display: block; }
+    .drop-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--dark); transition: background 0.15s; }
+    .drop-item:hover { background: #f1f5f9; }
+    .drop-item strong { display: block; font-size: 0.9rem; line-height: 1.25; }
+    .drop-item small { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+    .drop-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .dot-mail { background: var(--primary); }
+    .dot-wa { background: #16a34a; }
+    .dot-ig { background: #dc2743; }
 
     .hero { background: linear-gradient(135deg, #0f172a 0%, #0038a8 100%); color: #fff; padding: 72px 20px; text-align: center; }
     .hero h1 { font-size: 2.3rem; max-width: 720px; margin: 0 auto 16px; line-height: 1.2; }
@@ -39,21 +57,6 @@
     .card-arrow { color: var(--primary); font-size: 1.2rem; font-weight: 700; transition: transform 0.2s; }
     .card:hover .card-arrow { transform: translateX(4px); }
 
-    /* İletişim Bölümü */
-    .contact-section { padding-top: 12px; }
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
-    .contact-card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
-    .contact-badge { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .contact-card h3 { font-size: 1.15rem; font-weight: 700; }
-    .contact-card p { font-size: 0.9rem; color: var(--muted); }
-    .cc-mail { border-top: 4px solid var(--primary); }
-    .cc-mail .contact-badge { color: var(--primary); }
-    .cc-wa { border-top: 4px solid #16a34a; }
-    .cc-wa .contact-badge { color: #16a34a; }
-    .cc-ig { border-top: 4px solid #dc2743; }
-    .cc-ig .contact-badge { color: #dc2743; }
-
     footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; margin-top: 48px; background: var(--card); }
     .social-links { display: flex; justify-content: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .social-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.88rem; color: #fff; transition: opacity 0.2s, transform 0.2s; }
@@ -69,7 +72,25 @@
       <a href="taslak.html" class="logo">KODCAST</a>
       <div class="nav-links">
         <a href="#kitler">Kartlar & Kitler</a>
-        <a href="#iletisim">İletişim</a>
+        <div class="contact-dropdown" id="contactDropdown">
+          <button type="button" class="nav-drop-btn" id="contactBtn" aria-expanded="false" aria-haspopup="true">
+            İletişim <span class="drop-caret">▾</span>
+          </button>
+          <div class="drop-menu" id="contactMenu">
+            <a class="drop-item" href="mailto:info@kodcast.com.tr">
+              <span class="drop-dot dot-mail"></span>
+              <span><strong>E-posta</strong><small>info@kodcast.com.tr</small></span>
+            </a>
+            <a class="drop-item" href="https://wa.me/905063443470?text=Merhaba%2C%20Kodcast%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
+              <span class="drop-dot dot-wa"></span>
+              <span><strong>WhatsApp</strong><small>+90 506 344 34 70</small></span>
+            </a>
+            <a class="drop-item" href="https://www.instagram.com/kodcast.atolye/" target="_blank" rel="noopener">
+              <span class="drop-dot dot-ig"></span>
+              <span><strong>Instagram</strong><small>@kodcast.atolye</small></span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -86,28 +107,6 @@
     <div id="kit-listesi" class="grid">Kitler yükleniyor...</div>
   </main>
 
-  <section class="container contact-section" id="iletisim">
-    <h2 class="section-title">İletişim</h2>
-    <p class="section-sub">Eğitim kitleri, okul talepleri veya teknik sorularınız için size en uygun kanaldan ulaşabilirsiniz.</p>
-    <div class="contact-grid">
-      <a class="contact-card cc-mail" href="mailto:info@kodcast.com.tr">
-        <span class="contact-badge">E-posta</span>
-        <h3>info@kodcast.com.tr</h3>
-        <p>Kurumsal talepler, teklifler ve detaylı teknik sorularınız için yazabilirsiniz.</p>
-      </a>
-      <a class="contact-card cc-wa" href="https://wa.me/905063443470?text=Merhaba%2C%20Kodcast%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener">
-        <span class="contact-badge">WhatsApp</span>
-        <h3>+90 506 344 34 70</h3>
-        <p>Hızlı bilgi almak ve doğrudan mesaj göndermek için tıklayın.</p>
-      </a>
-      <a class="contact-card cc-ig" href="https://www.instagram.com/kodcast.atolye/" target="_blank" rel="noopener">
-        <span class="contact-badge">Instagram</span>
-        <h3>@kodcast.atolye</h3>
-        <p>Güncel projeleri takip edebilir ve DM üzerinden bize ulaşabilirsiniz.</p>
-      </a>
-    </div>
-  </section>
-
   <footer>
     <div class="social-links">
       <a class="social-btn sb-ig" href="https://www.instagram.com/kodcast.atolye/" target="_blank" rel="noopener">Instagram</a>
@@ -118,6 +117,29 @@
   </footer>
 
   <script>
+    const contactDropdown = document.getElementById('contactDropdown');
+    const contactBtn = document.getElementById('contactBtn');
+
+    contactBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = contactDropdown.classList.toggle('open');
+      contactBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!contactDropdown.contains(e.target)) {
+        contactDropdown.classList.remove('open');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        contactDropdown.classList.remove('open');
+        contactBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     fetch('data/kitler.json')
       .then(r => r.json())
       .then(kitler => {
